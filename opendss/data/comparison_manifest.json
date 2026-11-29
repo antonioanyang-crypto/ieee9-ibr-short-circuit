@@ -1,0 +1,57 @@
+{
+  "comparison": "MATLAB full-scenario v1.1 (2026-11-05 run) versus OpenDSS COM v1.2",
+  "matrix": {
+    "scenarios": [
+      "P0",
+      "P26",
+      "P50",
+      "P76"
+    ],
+    "faults": [
+      "3PH",
+      "LL",
+      "SLG",
+      "LLG"
+    ],
+    "case_count": 16,
+    "fault_bus": 8,
+    "matlab_Zf_pu": 0.0,
+    "opendss_fault_resistance_ohm": 1e-06
+  },
+  "common_conditions": {
+    "Sbase_MVA": 100.0,
+    "Vbase_HV_kV_LL": 230.0,
+    "prefault_source": "prefault_scenarios_v6.1.csv",
+    "network_source": "IEEE9_IBR_frozen_parameters_v6.2.json and line_sequence_parameters_v6.1.csv",
+    "loads": "balanced constant impedance, scenario-specific prefault voltage, zero-sequence admittance zero",
+    "ibr": "positive-sequence GFL current source; commanded I2=I0=0",
+    "Imax_device_pu": 1.1,
+    "Kq": 2.0,
+    "Vsupport_pu": 1.0,
+    "Vpriority_pu": 1.0,
+    "closed_loop_relaxation": 0.7,
+    "closed_loop_initialization": "Ipre=conj((P0+jQ0)/(Sbase*Vpre)); zero incremental injection",
+    "voltage_stopping_nodes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "voltage_stopping_quantity": "complex positive-sequence voltage; synchronous-machine LV terminals recovered from the retained HV Thevenin equivalent",
+    "current_stopping_devices": "all active IBRs",
+    "voltage_current_step_tolerance_pu": 1e-10,
+    "max_iterations": 100
+  },
+  "acceptance": {
+    "magnitude_tolerance_pu": 1e-06,
+    "angle_tolerance_deg": 0.0001,
+    "current_map_tolerance_pu": 1e-08,
+    "required_passed_cases": 16
+  },
+  "boundary": "The comparison validates implementation and three-phase network mapping under the frozen v6.2 assumptions; it does not claim unique standard IEEE 9-bus negative/zero-sequence data."
+}

@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "cases": 16,
+  "standard": "IEC 60909-0:2026",
+  "version": "1.1",
+  "producer": "Python",
+  "main_model_reference": {
+    "file": "data/full_scenario_reference.csv",
+    "upstream_file": "matlab/expected/full_scenario_summary.csv",
+    "sha256": "d60f7304316df0b2e8ab6decfa38f4ae5ed3e1a90fdde97d9db88de68adbfb64",
+    "current_column": "I_fault_phase_max_pu",
+    "join_keys": [
+      "scenario",
+      "fault"
+    ]
+  },
+  "source_bus_high_voltage": {
+    "IBR2": 7,
+    "IBR3": 9
+  },
+  "clauses": [
+    "5.2.1–5.2.4",
+    "6.11.5",
+    "7.1.2",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5"
+  ],
+  "cmax": 1.1,
+  "IBR_current_device_pu_assumption": 1.1,
+  "scope": "controlled comparison; not full IEC compliance",
+  "limitations": [
+    "available Xd-prime used as proxy for missing saturated Xd-double-prime",
+    "IEC generator and transformer correction factors not applied",
+    "manufacturer fault-type-specific IBR currents unavailable; 1.1 pu used for all four faults",
+    "line shunt admittances omitted in all sequences for this benchmark",
+    "frozen line resistance used without a separate 20 C conversion"
+  ]
+}

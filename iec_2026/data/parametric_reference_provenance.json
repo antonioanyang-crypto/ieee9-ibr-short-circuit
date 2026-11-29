@@ -1,0 +1,10 @@
+{
+  "file": "data/full_scenario_reference.csv",
+  "upstream_file": "matlab/expected/full_scenario_summary.csv",
+  "sha256": "d60f7304316df0b2e8ab6decfa38f4ae5ed3e1a90fdde97d9db88de68adbfb64",
+  "current_column": "I_fault_phase_max_pu",
+  "join_keys": [
+    "scenario",
+    "fault"
+  ]
+}

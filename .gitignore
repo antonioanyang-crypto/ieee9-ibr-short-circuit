@@ -1,0 +1,6 @@
+**/outputs/
+**/__pycache__/
+*.asv
+*.log
+.DS_Store
+Thumbs.db

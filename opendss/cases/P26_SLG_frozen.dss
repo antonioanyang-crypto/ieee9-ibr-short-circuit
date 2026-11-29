@@ -1,0 +1,20 @@
+clear
+new circuit.full16 bus1=bus4 basekv=230 pu=1.05290407398118 angle=2.278021984187 phases=3 frequency=60 Z1=[0,62.6336] Z2=[0,62.6336] Z0=[0,30.4704]
+new vsource.g2 bus1=bus7 basekv=230 pu=1.04169407350345 angle=19.6908969938845 phases=3 frequency=60 Z1=[0,96.4367] Z2=[0,96.4367] Z0=[0,33.0625]
+new line.l4_5 bus1=bus4 bus2=bus5 phases=3 length=1 units=none r1=5.29 x1=44.965 r0=52.9 x0=134.895 b1=332.703213610586 b0=199.621928166352
+new line.l4_6 bus1=bus4 bus2=bus6 phases=3 length=1 units=none r1=8.993 x1=48.668 r0=89.93 x0=146.004 b1=298.676748582231 b0=179.206049149338
+new line.l5_7 bus1=bus5 bus2=bus7 phases=3 length=1 units=none r1=16.928 x1=85.169 r0=169.28 x0=255.507 b1=578.449905482042 b0=347.069943289225
+new line.l6_9 bus1=bus6 bus2=bus9 phases=3 length=1 units=none r1=20.631 x1=89.93 r0=206.31 x0=269.79 b1=676.748582230624 b0=406.049149338374
+new line.l7_8 bus1=bus7 bus2=bus8 phases=3 length=1 units=none r1=4.4965 x1=38.088 r0=44.965 x0=114.264 b1=281.663516068053 b0=168.998109640832
+new line.l8_9 bus1=bus8 bus2=bus9 phases=3 length=1 units=none r1=6.2951 x1=53.3232 r0=62.951 x0=159.9696 b1=395.085066162571 b0=237.051039697543
+new line.t3 bus1=bus3 bus2=bus9 phases=3 length=1 units=none r1=0 x1=30.9994 r0=1e9 x0=1e9 b1=0 b0=0
+new transformer.t3_zero phases=3 windings=2 xhl=5.86 wdg=1 bus=bus9 conn=wye kv=230 kva=100000 wdg=2 bus=t3_delta conn=delta kv=230 kva=100000 %rs=(0 0) ppm_antifloat=1e-6
+new load.ld5 bus1=bus5 phases=3 conn=delta model=2 kv=229.95574455 kw=125000 kvar=50000 vminpu=0 vmaxpu=2
+new load.ld6 bus1=bus6 phases=3 conn=delta model=2 kv=234.86842173 kw=90000 kvar=30000 vminpu=0 vmaxpu=2
+new load.ld8 bus1=bus8 phases=3 conn=delta model=2 kv=235.88788339 kw=100000 kvar=35000 vminpu=0 vmaxpu=2
+new isource.ibr3 bus1=bus3 phases=3 amps=269.464243511445 angle=-12.9924530871823 sequence=pos scantype=pos frequency=60
+new fault.f bus1=bus8.1 phases=1 r=1e-6
+set voltagebases=[230]
+calcvoltagebases
+set controlmode=off
+solve mode=direct

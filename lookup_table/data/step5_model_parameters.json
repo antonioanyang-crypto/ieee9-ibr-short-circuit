@@ -1,0 +1,43 @@
+{
+  "version": "step5-v1.0",
+  "Sbase_MVA": 100.0,
+  "base_model": {
+    "type": "GFL positive-sequence voltage-controlled current source",
+    "dq_alignment": "d-axis aligned with positive-sequence terminal voltage",
+    "injection_sign": "positive P and Q from IBR into network",
+    "Imax_device_pu": 1.1,
+    "Imax_sensitivity_device_pu": [1.1, 1.2, 1.3],
+    "Kq": 2.0,
+    "Vsupport_pu": 1.0,
+    "Vpriority_pu": 1.0,
+    "Vfloor_pu": 0.0001,
+    "iq_reference": "iq_pf + Kq*max(0,Vsupport-|V1|)",
+    "priority": "reactive for |V1|<Vpriority; active otherwise",
+    "phasor": "I1_device=(id-j*iq)*exp(j*angle(V1))",
+    "negative_sequence_command_pu": 0.0,
+    "zero_sequence_command_pu": 0.0
+  },
+  "devices": [
+    {
+      "id": "IBR2",
+      "bus": 2,
+      "Srated_MVA": 192.0,
+      "P0_MW": 163.0,
+      "Q0_Mvar": 0.0,
+      "Vprefault_pu": 1.025
+    },
+    {
+      "id": "IBR3",
+      "bus": 3,
+      "Srated_MVA": 128.0,
+      "P0_MW": 85.0,
+      "Q0_Mvar": 0.0,
+      "Vprefault_pu": 1.025
+    }
+  ],
+  "supersedes_for_parametric_model": {
+    "old_Vth_pu": 0.9,
+    "reason": "the old piecewise formula is discontinuous at 0.9 pu and its equality convention conflicts across frozen text and JSON",
+    "note": "Kunwar lookup-table reproduction remains unchanged and separate"
+  }
+}
